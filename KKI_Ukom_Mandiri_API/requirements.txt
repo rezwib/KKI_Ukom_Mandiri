@@ -1,0 +1,17 @@
+# KKI Mandiri Payment Service - Python Test Suite Dependencies
+# 
+# Installation:
+#   pip install -r requirements.txt
+#
+# Usage:
+#   pytest test_mandiri_endpoints.py -v
+
+# Testing framework
+pytest==7.4.3
+pytest-asyncio==0.21.1
+
+# HTTP client for API testing
+requests==2.31.0
+
+# Python version: 3.9+
+

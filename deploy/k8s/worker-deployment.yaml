@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mandiri-worker
+  namespace: mandiri-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: mandiri-worker
+  template:
+    metadata:
+      labels:
+        app: mandiri-worker
+    spec:
+      imagePullSecrets:
+        - name: ghcr-credentials
+      containers:
+        - name: worker
+          image: ghcr.io/rezwib/kkimandiri-api:v0.1.2
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: mandiri-api-config
+            - secretRef:
+                name: mandiri-api-secrets
+          env:
+            - name: APP_MODE
+              value: worker
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 1
+              memory: 512Mi
+

@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mandiri-api-config
+  namespace: mandiri-api
+data:
+  SERVICE_NAME: exam-payment-mandiri
+  QUEUE_KEY: mandiri:payments
+  QUEUE_POP_TIMEOUT_SECS: "5"
+  WORKER_CONCURRENCY: "2"
+  APP_PORT: "3000"
+

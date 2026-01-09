@@ -1,0 +1,26 @@
+[package]
+name = "rust-endpoint-template"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+axum = { version = "0.7", features = ["macros", "json"] }
+tokio = { version = "1.40", features = ["rt-multi-thread", "macros"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+dotenvy = "0.15"
+redis = { version = "0.24", features = ["tokio-comp"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+
+utoipa = { version = "4", features = ["axum_extras", "chrono"] }
+utoipa-swagger-ui = { version = "7", features = ["axum"] }
+
+sqlx = { version = "0.7", features = ["runtime-tokio-native-tls", "postgres", "chrono"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+tower = "0.4"
+tower-http = { version = "0.5", features = ["timeout"] }
+
+home = "=0.5.5"

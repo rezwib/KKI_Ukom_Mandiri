@@ -1,0 +1,15 @@
+target
+**/target
+.git
+.gitignore
+.cargo
+Dockerfile
+**/*.rs.bk
+node_modules
+tests
+*.log
+.env
+*.iml
+.idea
+.vscode
+.DS_Store
